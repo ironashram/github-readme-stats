@@ -9,6 +9,14 @@ import express from "express";
 const app = express();
 const router = express.Router();
 
+app.use((_req, res, next) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; img-src data:;",
+  );
+  next();
+});
+
 router.get("/", statsCard);
 router.get("/pin", repoCard);
 router.get("/top-langs", langCard);

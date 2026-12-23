@@ -96,6 +96,15 @@ const getCachedData = (type, params, ttl = DEFAULT_TTL) => {
   }
 };
 
+const clearExpiredCache = () => {
+  for (const file of fs.readdirSync(CACHE_DIR)) {
+    const filePath = path.join(CACHE_DIR, file);
+    if (Date.now() - fs.statSync(filePath).mtimeMs > DEFAULT_TTL) {
+      fs.rmSync(filePath, { force: true });
+    }
+  }
+};
+
 /**
  * Save data to cache.
  *
@@ -109,6 +118,7 @@ const setCachedData = (type, params, data) => {
   }
   try {
     ensureCacheDir();
+    clearExpiredCache();
 
     const key = getCacheKey(type, params);
     const filePath = getCacheFilePath(key);

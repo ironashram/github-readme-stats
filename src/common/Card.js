@@ -36,7 +36,8 @@ class Card {
     this.hideBorder = false;
     this.hideTitle = false;
 
-    this.border_radius = border_radius;
+    const radius = Number(border_radius);
+    this.border_radius = Number.isFinite(radius) && radius >= 0 ? radius : 4.5;
 
     // returns theme based colors with proper overrides and defaults
     this.colors = colors;
